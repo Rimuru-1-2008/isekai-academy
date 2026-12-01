@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.git
+.env
+.env*.local
+references
+*.py
+pin_details.json
+qa_screenshot_suite.mjs
+public/characters/levi/pngmart.png
+npm-debug.log*

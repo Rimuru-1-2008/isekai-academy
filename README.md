@@ -1,3 +1,13 @@
+---
+title: Isekai Academy
+emoji: ⚔️
+colorFrom: gray
+colorTo: yellow
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # ISEKAI ACADEMY (マスター スペック v2)
 **Cinematic Visual-Novel Anime Study Companion**
 
