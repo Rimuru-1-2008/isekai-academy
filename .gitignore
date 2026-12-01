@@ -1,0 +1,29 @@
+# Dependencies & Next.js build artifacts
+/node_modules
+/.pnp
+.pnp.js
+/.next/
+/out/
+/build
+
+# Environment & secrets
+.env
+.env*.local
+
+# Logs & OS files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Scratch helper scripts & downloaded reference files
+/references/
+/*.py
+/pin_details.json
+/qa_screenshot_suite.mjs
+/public/characters/levi/pngmart.png
