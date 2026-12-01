@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useAppStore } from "@/lib/store";
 import { Mic, MicOff, Send, MessageSquare, History, Sparkles } from "lucide-react";
 import { soundEngine } from "@/lib/sound";
+import { chatWithCompanion } from "@/lib/ai";
 
 export const DialoguePlate: React.FC = () => {
   const currentEmotion = useAppStore((s) => s.currentEmotion);
@@ -136,42 +137,27 @@ export const DialoguePlate: React.FC = () => {
     setIsLoading(true);
 
     try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: text.trim(),
-          tone: currentTone,
-          emotion: currentEmotion,
-          language,
-          sliders,
-          history: messages.slice(-8)
-        })
+      const data = await chatWithCompanion({
+        message: text.trim(),
+        tone: currentTone,
+        language,
+        sliders,
+        history: messages.slice(-8)
       });
 
-      if (res.ok) {
-        const data = await res.json();
-        addMessage({
-          role: "assistant",
-          content: data.reply,
-          emotion: data.emotion,
-          action: data.action
-        });
-        if (data.emotion) {
-          setEmotion(data.emotion);
-        }
-        if (data.action === "start_quiz") {
-          setStudyPhase("duel");
-        } else if (data.action === "show_summary") {
-          setStudyPhase("lore");
-        }
-      } else {
-        // Fallback in-character reply
-        addMessage({
-          role: "assistant",
-          content: "Tch. The communication line glitched. Don't slack off while I re-evaluate your notes.",
-          emotion: "neutral"
-        });
+      addMessage({
+        role: "assistant",
+        content: data.reply,
+        emotion: data.emotion,
+        action: data.action
+      });
+      if (data.emotion) {
+        setEmotion(data.emotion);
+      }
+      if (data.action === "start_quiz") {
+        setStudyPhase("duel");
+      } else if (data.action === "show_summary") {
+        setStudyPhase("lore");
       }
     } catch {
       addMessage({

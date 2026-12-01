@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useAppStore } from "@/lib/store";
 import { X, Upload, FileText, Sparkles, Wand2 } from "lucide-react";
 import { soundEngine } from "@/lib/sound";
+import { forgeQuestFromNotes } from "@/lib/ai";
 
 const SAMPLE_NOTES = `TITAN BIOLOGY & THE SURVEY CORPS STRATEGY
 
@@ -38,24 +39,14 @@ export const StudyForgeScroll: React.FC = () => {
     });
 
     try {
-      const res = await fetch("/api/quest", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ notes: notesText.trim() })
+      const quest = await forgeQuestFromNotes(notesText.trim());
+      soundEngine.playCorrectChime();
+      setQuestData(quest);
+      addMessage({
+        role: "assistant",
+        content: `Notes transmuted. 5 strategic objectives extracted. Prepare yourself.`,
+        emotion: "smug"
       });
-
-      if (res.ok) {
-        const quest = await res.json();
-        soundEngine.playCorrectChime();
-        setQuestData(quest);
-        addMessage({
-          role: "assistant",
-          content: `Notes transmuted. 5 strategic objectives extracted. Prepare yourself.`,
-          emotion: "smug"
-        });
-      } else {
-        throw new Error("Quest generation failed");
-      }
     } catch {
       // Fallback default quest based on sample notes
       const fallbackQuest = {

@@ -3,8 +3,8 @@ title: Isekai Academy
 emoji: ⚔️
 colorFrom: gray
 colorTo: yellow
-sdk: docker
-app_port: 7860
+sdk: static
+app_file: index.html
 pinned: false
 ---
 
